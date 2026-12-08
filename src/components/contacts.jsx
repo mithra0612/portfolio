@@ -1,30 +1,10 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { Copy, Check, ArrowUpRight } from 'lucide-react';
 
 export default function Contact() {
   const [copied, setCopied] = useState(false);
-
-  // Initialize Cal.com modal popup with dark editorial styling
-  useEffect(() => {
-    (async function () {
-      try {
-        const { getCalApi } = await import('@calcom/embed-react');
-        const cal = await getCalApi({ namespace: '30min' });
-        cal('ui', {
-          theme: 'dark',
-          styles: {
-            branding: { brandColor: '#FF5722' },
-          },
-          hideEventTypeDetails: false,
-          layout: 'month_view',
-        });
-      } catch (err) {
-        console.error('Failed to init Cal embed:', err);
-      }
-    })();
-  }, []);
 
   const copyEmail = () => {
     navigator.clipboard.writeText('mithramadhu005@gmail.com');
@@ -81,43 +61,38 @@ export default function Contact() {
           {/* ═══════════════ RIGHT COLUMN: ACTION & CONTACT CHANNELS ═══════════════ */}
           <div className="lg:col-span-6 xl:col-span-5 flex flex-col justify-between space-y-10 pt-10 border-t border-white/[0.08] lg:border-t-0 lg:pt-0 lg:pl-10 xl:pl-14 lg:border-l">
 
-            {/* Block 1: Schedule A Call */}
+            {/* Block 1: Topmate 1:1 Sessions */}
             <div className="space-y-4">
               <div className="flex items-center gap-2.5">
                 <span className="w-4 h-px bg-[var(--accent)]" aria-hidden="true" />
                 <p className="font-mono text-xs tracking-[0.22em] text-[var(--accent)] uppercase font-semibold m-0">
-                  SCHEDULE A CONVERSATION
+                  1:1 SESSIONS ON TOPMATE
                 </p>
               </div>
 
               <div className="flex items-center gap-2 text-xs font-mono">
-                <span className="text-[var(--accent)] font-medium">30 min</span>
+                <span className="text-[var(--accent)] font-medium">Resume Reviews</span>
                 <span className="text-white/20">·</span>
-                <span className="text-neutral-300">Google Meet</span>
+                <span className="text-neutral-300">1:1 Mentorship</span>
               </div>
 
               <p className="text-sm text-neutral-400 font-light leading-relaxed max-w-md">
-                Direct discussion regarding engineering roles, AI systems, or full-stack collaborations.
+                Book a 1:1 session on Topmate for personalized resume reviews, portfolio feedback, and upcoming services.
               </p>
 
               <div className="pt-2">
-                <button
-                  data-cal-namespace="30min"
-                  data-cal-link="madhumithra-m/30min"
-                  data-cal-config='{"layout":"month_view","theme":"dark"}'
-                  onClick={() => {
-                    if (typeof window !== 'undefined' && !window.Cal) {
-                      window.open('https://cal.com/madhumithra-m/30min', '_blank');
-                    }
-                  }}
+                <a
+                  href="https://topmate.io/madhumithra_m/"
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="inline-flex items-center gap-3 px-6 sm:px-7 py-3.5 bg-transparent hover:bg-white/[0.04] text-white hover:text-[var(--accent)] border border-white/[0.18] hover:border-[var(--accent)] font-mono text-xs sm:text-[13px] tracking-[0.18em] uppercase font-semibold transition-all duration-300 group cursor-pointer"
                 >
-                  <span>SCHEDULE A CALL</span>
+                  <span>BOOK ON TOPMATE</span>
                   <ArrowUpRight
                     size={14}
                     className="text-neutral-400 group-hover:text-[var(--accent)] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                   />
-                </button>
+                </a>
               </div>
             </div>
 
