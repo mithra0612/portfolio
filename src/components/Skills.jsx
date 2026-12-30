@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState, useEffect, useRef } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { Terminal, Layers, Database, BrainCircuit, Wrench } from 'lucide-react';
 
 const SKILL_CATEGORIES = [
@@ -77,31 +77,6 @@ const SKILL_CATEGORIES = [
     ],
   },
 ];
-
-// Staggered reveal animation variants for tech stack items
-const stackContainerVariants = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: {
-      staggerChildren: 0.02,
-      delayChildren: 0.03,
-    },
-  },
-  exit: {
-    opacity: 0,
-    transition: { duration: 0.15 },
-  },
-};
-
-const stackItemVariants = {
-  hidden: { opacity: 0, y: 4 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.25, ease: [0.16, 1, 0.3, 1] },
-  },
-};
 
 /**
  * Editorial typewriter component for category titles
@@ -369,17 +344,12 @@ export default function Skills() {
                 ref={(el) => (rowRefs.current[i] = el)}
                 data-index={i}
                 role="listitem"
-                tabIndex={0}
-                aria-label={`${cat.id} ${cat.title}`}
-                onClick={() => setHoveredIndex((prev) => (prev === i ? null : i))}
                 onMouseEnter={() => setHoveredIndex(i)}
                 onMouseLeave={() => setHoveredIndex(null)}
-                onFocus={() => setHoveredIndex(i)}
-                onBlur={() => setHoveredIndex(null)}
                 style={{
                   backgroundColor: isActive ? 'rgba(255, 255, 255, 0.018)' : 'transparent',
                 }}
-                className="group relative w-full py-6 sm:py-9 md:py-10 flex items-start justify-between gap-3 sm:gap-8 md:gap-12 outline-none transition-colors duration-300 select-none cursor-pointer sm:cursor-default focus-visible:bg-white/[0.02]"
+                className="group relative w-full py-6 md:py-7 flex items-start justify-between gap-3 sm:gap-8 md:gap-12 transition-colors duration-300"
               >
                 {/* ── LEFT ANCHOR: LARGE EDITORIAL NUMBER ── */}
                 <div className="w-12 xs:w-16 sm:w-20 md:w-28 flex-shrink-0 flex items-baseline pt-0.5">
@@ -408,54 +378,19 @@ export default function Skills() {
                     />
                   </div>
 
-                  {/* Active Tech Stack & Extended Editorial Accent Rule */}
-                  <AnimatePresence>
-                    {isActive && (
-                      <motion.div
-                        key={`content-${cat.id}`}
-                        initial={{ opacity: 0, height: 0, marginTop: 0 }}
-                        animate={{ opacity: 1, height: 'auto', marginTop: 14 }}
-                        exit={{ opacity: 0, height: 0, marginTop: 0 }}
-                        transition={{ duration: 0.32, ease: [0.16, 1, 0.3, 1] }}
-                        className="overflow-hidden w-full"
-                      >
-                        {/* Staggered Technology Items spanning the full available width */}
-                        <motion.div
-                          variants={stackContainerVariants}
-                          initial="hidden"
-                          animate="visible"
-                          exit="exit"
-                          className="flex flex-wrap items-center gap-x-2.5 xs:gap-x-3 gap-y-1.5 font-mono text-[13px] xs:text-sm sm:text-base text-neutral-200 leading-relaxed max-w-full"
-                        >
-                          {cat.skills.map((skill, sIdx) => (
-                            <motion.span
-                              key={skill}
-                              variants={stackItemVariants}
-                              className="inline-flex items-center gap-3"
-                            >
-                              <span className="text-neutral-200 hover:text-white transition-colors duration-150 cursor-default">
-                                {skill}
-                              </span>
-                              {sIdx < cat.skills.length - 1 && (
-                                <span className="text-neutral-600 select-none">·</span>
-                              )}
-                            </motion.span>
-                          ))}
-                        </motion.div>
-
-                        {/* Extended Editorial Horizontal Accent Rule */}
-                        <motion.div
-                          initial={{ scaleX: 0, opacity: 0 }}
-                          animate={{ scaleX: 1, opacity: 0.3 }}
-                          exit={{ scaleX: 0, opacity: 0 }}
-                          transition={{ duration: 0.38, ease: [0.16, 1, 0.3, 1], delay: 0.05 }}
-                          style={{ backgroundColor: cat.accent, transformOrigin: 'left' }}
-                          className="h-[1px] w-full max-w-full sm:max-w-[96%] mt-4"
-                          aria-hidden="true"
-                        />
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
+                  {/* Tech stack: always visible, brightens on hover */}
+                  <ul className="list-none m-0 p-0 mt-3 flex flex-wrap items-center gap-x-3 gap-y-1.5 font-mono text-base leading-relaxed">
+                    {cat.skills.map((skill, sIdx) => (
+                      <li key={skill} className="inline-flex items-center gap-3">
+                        <span className={`transition-colors duration-300 ${isActive ? 'text-white' : 'text-neutral-300'}`}>
+                          {skill}
+                        </span>
+                        {sIdx < cat.skills.length - 1 && (
+                          <span className="text-neutral-600 select-none" aria-hidden="true">·</span>
+                        )}
+                      </li>
+                    ))}
+                  </ul>
                 </div>
 
                 {/* ── RIGHT ANCHOR: RELEVANT LUCIDE ICON ── */}

@@ -264,7 +264,7 @@ export default function Experience() {
               {/* Visual Motif Box (Interactive Migration Pipeline & Parity Metrics) */}
               <div className="rounded-xl bg-[#030509] border border-white/[0.08] p-4 sm:p-4.5 mb-5 group-hover:border-[#FF5722]/30 transition-colors h-[82px] flex flex-col justify-between">
                 <div className="flex items-center justify-between font-mono text-[9.5px] tracking-[0.2em] text-neutral-400 uppercase">
-                  <span>126 COMMITS · 3,891 FILES</span>
+                  <span>MERCHANT PAYMENTS</span>
                   <span className="text-[#38BDF8] font-semibold bg-[#38BDF8]/10 px-2 py-0.5 rounded-full">112/112 PASS</span>
                 </div>
                 <div className="flex items-center gap-1.5 xs:gap-2.5 font-mono text-[10.5px] xs:text-xs sm:text-sm font-semibold tracking-tight">
@@ -279,7 +279,7 @@ export default function Experience() {
 
               {/* Description */}
               <p className="text-[13.5px] text-neutral-300 leading-[1.65] font-normal mb-5 min-h-[72px]">
-                Migrated merchant-facing Virtual Terminal from Express + React to Next.js App Router across 3,891 files. Restructured routing, middleware, and state management, validating full parity with 112/112 unit tests and 70+ integration tests.
+                Migrated Virtual Terminal, a merchant-facing payments app, from Express + React to Next.js App Router. Diagnosed and fixed issues in payment validation, authentication, pricing, and currency conversion to restore parity, verified by 112 unit and 70+ integration tests.
               </p>
             </div>
 

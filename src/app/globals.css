@@ -1,23 +1,20 @@
-@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&family=Syne:wght@700;800&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Instrument+Sans:ital,wght@0,400..700;1,400..700&family=Inter:wght@400;500;600;700&family=Manrope:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
-@import url('https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&f[]=general-sans@400,500,600,700&display=swap');
 @import "tailwindcss";
 
 @theme {
-  --font-sans: 'Geist', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans: var(--font-geist-sans), -apple-system, BlinkMacSystemFont, sans-serif;
   --font-display: 'Instrument Sans', sans-serif;
-  --font-headline: 'Satoshi', sans-serif;
-  --font-body: 'General Sans', sans-serif;
-  --font-ui: 'Geist', sans-serif;
-  --font-tech: 'Space Grotesk', monospace, sans-serif;
+  --font-headline: var(--font-geist-sans), sans-serif;
+  --font-body: var(--font-geist-sans), sans-serif;
+  --font-ui: var(--font-geist-sans), sans-serif;
+  --font-tech: var(--font-space-grotesk), monospace, sans-serif;
   --font-instrument: 'Instrument Sans', sans-serif;
-  --font-geist: 'Geist', sans-serif;
-  --font-satoshi: 'Satoshi', sans-serif;
-  --font-general: 'General Sans', sans-serif;
+  --font-geist: var(--font-geist-sans), sans-serif;
+  --font-satoshi: var(--font-geist-sans), sans-serif;
+  --font-general: var(--font-geist-sans), sans-serif;
   --font-jakarta: 'Plus Jakarta Sans', sans-serif;
   --font-manrope: 'Manrope', sans-serif;
   --font-inter: 'Inter', sans-serif;
-  --font-space: 'Space Grotesk', sans-serif;
+  --font-space: var(--font-space-grotesk), sans-serif;
   --font-script: 'Caveat', cursive;
 }
 
@@ -54,13 +51,13 @@
 
   /* Curated Font Stack */
   --font-instrument: 'Instrument Sans', sans-serif;
-  --font-geist: 'Geist', -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-satoshi: 'Satoshi', sans-serif;
-  --font-general: 'General Sans', sans-serif;
+  --font-geist: var(--font-geist-sans), -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-satoshi: var(--font-geist-sans), sans-serif;
+  --font-general: var(--font-geist-sans), sans-serif;
   --font-jakarta: 'Plus Jakarta Sans', sans-serif;
   --font-manrope: 'Manrope', sans-serif;
   --font-inter: 'Inter', sans-serif;
-  --font-space: 'Space Grotesk', monospace, sans-serif;
+  --font-space: var(--font-space-grotesk), monospace, sans-serif;
 
   /* Semantic Roles Across the Portfolio */
   --font-display: var(--font-instrument);
@@ -233,4 +230,9 @@ a {
 nextjs-portal,
 #__next-build-watcher {
   display: none !important;
+}
+
+/* Intro already seen this session, or reduced motion requested */
+html.skip-intro .intro-loader {
+  display: none;
 }

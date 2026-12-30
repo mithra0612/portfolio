@@ -102,7 +102,7 @@ export default function About() {
               {/* Substantial Body Text: ~17–19px with line-height ~1.75 */}
               <div className="space-y-4 sm:space-y-5 text-[15.5px] sm:text-[18px] leading-[1.7] sm:leading-[1.75] font-[var(--font-body)] text-neutral-200">
                 <p className="font-normal text-neutral-200">
-                  I am a fourth-year Computer Science and Engineering student at Bannari Amman Institute of Technology and an incoming Software Engineer Intern at PayPal. I am passionate about building robust, end-to-end full-stack architectures and applying real-world AI systems that solve meaningful problems. From competing as a national finalist in the Smart India Hackathon to designing production-ready web platforms, I love translating complex challenges into intuitive, high-impact digital experiences.
+                  I am a fourth-year Computer Science and Engineering student at Bannari Amman Institute of Technology. In summer 2026 I interned at PayPal as a Software Engineer, migrating a merchant-facing payments app to Next.js. I am passionate about building robust, end-to-end full-stack architectures and applying real-world AI systems that solve meaningful problems. From competing as a national finalist in the Smart India Hackathon to designing production-ready web platforms, I love translating complex challenges into intuitive, high-impact digital experiences.
                 </p>
 
                 <p className="font-light text-neutral-300 text-justify">

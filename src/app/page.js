@@ -6,7 +6,7 @@ import Projects from "@/components/Projects";
 import Contact from "@/components/contacts";
 import Experience from "@/components/Experience";
 import PortfolioLoader from "@/components/PortfolioLoader";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useLayoutEffect } from "react";
 import { useLenis } from "lenis/react";
 import FloatingNav from "@/components/FloatingNav";
 import Footer from "@/components/Footer";
@@ -16,28 +16,28 @@ let hasMountedOnce = false;
 
 export default function Home() {
   const lenis = useLenis();
-  const [portfolioLoading, setPortfolioLoading] = useState(() => {
-    if (typeof window !== 'undefined') {
-      try {
-        // 1. One-time skip token set when user clicked a 'Back to ...' button or visited a subpage
-        const shouldSkip = sessionStorage.getItem('skip_loader') === 'true';
-        if (shouldSkip) {
-          sessionStorage.removeItem('skip_loader');
-          hasMountedOnce = true;
-          return false;
-        }
+  // Matches the server render; the layout effect below dismisses it before paint when not needed
+  const [portfolioLoading, setPortfolioLoading] = useState(!hasMountedOnce);
 
-        // 2. If Home was already mounted in this client SPA session, skip loader
-        if (hasMountedOnce) {
-          return false;
-        }
-      } catch (e) {}
-    }
-    // Normal page refresh (F5 / reload) or initial visit -> ALWAYS show loader
-    return true;
-  });
+  // Play the intro once per browser session, and never for reduced motion
+  useLayoutEffect(() => {
+    try {
+      const shouldSkip =
+        sessionStorage.getItem('skip_loader') === 'true' ||
+        sessionStorage.getItem('loader_seen') === 'true' ||
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      sessionStorage.removeItem('skip_loader');
+      if (shouldSkip) {
+        hasMountedOnce = true;
+        setPortfolioLoading(false);
+      }
+    } catch (e) {}
+  }, []);
 
   const handleLoaderComplete = () => {
+    try {
+      sessionStorage.setItem('loader_seen', 'true');
+    } catch (e) {}
     hasMountedOnce = true;
     setPortfolioLoading(false);
   };
